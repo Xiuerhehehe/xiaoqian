@@ -31,3 +31,5 @@
 !/assets.json
 !/.gitignore
 !/.gitattributes
+!/semantic/
+!/semantic/**
