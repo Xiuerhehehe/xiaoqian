@@ -1,3 +1,4 @@
 *.cmd text eol=crlf
 *.gguf binary
 *.png binary
+/runtime/*.gguf filter=lfs diff=lfs merge=lfs -text
