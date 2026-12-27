@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session-key" content="__NONCE__">
+<title>小千 · 本地聊天</title>
+<link rel="icon" href="/avatar.png"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/library.css">
+<script defer src="/ui.js"></script><script defer src="/library.js"></script>
+</head><body>
+<aside id="nav">
+  <div class="brand"><img class="face" alt="" src="/avatar.png"><div><b>小千</b><small id="service">本地运行</small></div></div>
+  <button id="add" class="primary"><i data-icon="plus"></i>新对话</button>
+  <button id="searchChats"><i data-icon="search"></i>搜索<kbd>Ctrl K</kbd></button>
+  <button id="memories"><i data-icon="layers"></i>记忆</button>
+  <nav id="list" aria-label="历史会话"></nav>
+  <button id="temporary" title="新建不写入本地记录的临时对话"><i data-icon="incognito"></i>临时对话</button>
+  <button id="settings"><i data-icon="settings"></i>设置</button>
+</aside>
+<button id="veil" aria-label="收起侧栏" hidden></button>
+<main id="chatPane">
+ <header><button id="menu" aria-label="切换会话列表"><i data-icon="menu"></i></button>
+  <b id="headTitle">小千 4B</b>
+  <button id="scope" title="项目记忆范围"><i data-icon="folder"></i><span>项目</span></button>
+  <select id="mode" aria-label="聊天模式">__MODES__</select>
+  <small class="offline"><i data-icon="lock"></i>本地 · 离线</small>
+  <button id="chatActions" aria-label="当前会话操作"><i data-icon="more"></i></button>
+ </header>
+ <section id="scroll">
+  <div id="home"><div><span class="tag">XIAOQIAN　/　06</span><h1>千千～我在！</h1><h3>今天想做点什么？</h3></div>
+    <img src="/hero.png" alt="小千和她的折扇"></div>
+  <div id="feed"></div>
+ </section>
+ <div id="bottom">
+  <button id="latest" hidden><i data-icon="down"></i>回到最新</button>
+  <div id="memoryNotice" role="status" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="box">
+    <div id="tray"></div>
+    <textarea id="q" aria-label="发送给小千" placeholder="问问小千，或粘贴截图…" maxlength="64000" rows="2"></textarea>
+    <div class="bar">
+      <input id="file" type="file" hidden multiple>
+      <button id="attach" title="选择图片或文件"><i data-icon="clip"></i>附件</button>
+      <label class="cap" title="本次最多生成的 token 数，受可用上下文限制"><span>回复上限</span>
+        <select id="limit" aria-label="回复 token 上限"><option value="1024">1,024</option><option value="2048">2,048</option><option value="4096" selected>4,096</option><option value="8192">8,192</option></select>
+      </label>
+      <div class="space"></div>
+      <div id="ctx">
+       <button id="meter" aria-expanded="false" aria-controls="panel" aria-label="上下文用量及压缩"><span class="ring"></span><span id="ratio">—</span><span id="number"></span></button>
+       <section id="panel" hidden>
+        <div class="heading"><b>上下文用量</b><b id="panelPercent"></b></div>
+        <div class="track"><div id="fill"></div><span></span></div>
+        <div class="stat"><span id="usedLabel">当前使用</span><strong id="used"></strong></div>
+        <div class="stat"><span>剩余空间</span><strong id="free"></strong></div>
+        <p id="advice"></p>
+        <div class="divider"></div>
+        <div class="heading"><b>本次会话累计</b><b id="total"></b></div>
+        <div class="stat"><span>输入</span><span id="tin"></span></div>
+        <div class="stat"><span>其中缓存命中</span><span id="cache"></span></div>
+        <div class="stat"><span>输出</span><span id="tout"></span></div>
+        <div class="divider"></div>
+        <p>达到 80% 自动压缩。也可发送 /compact 或 /压缩。原文保留在会话里，摘要可能遗漏细节。</p>
+        <button id="compress" class="tint"><i data-icon="compact"></i>立即压缩</button>
+       </section>
+      </div>
+      <button id="go" class="primary" aria-label="发送" title="发送"><i data-icon="send"></i></button>
+    </div>
+  </div>
+  <div id="foot"><span id="help">可拖入文件或按 Ctrl + V 粘贴图片</span><span id="auto">正在读取本机记录…</span></div>
+ </div>
+</main>
+<main id="library" hidden>
+ <div id="libraryScroll">
+  <section class="page">
+   <div class="pageHead"><button id="libMenu" aria-label="打开侧栏"><i data-icon="menu"></i></button>
+    <h2 id="pageTitle" tabindex="-1"></h2>
+    <button id="returnChat"><i data-icon="back"></i>返回对话</button>
+   </div>
+   <div id="pageBody"></div>
+  </section>
+ </div>
+</main>
+<div id="actionMenu" hidden></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="drop" hidden><div><i data-icon="clip"></i> 松开以添加附件</div></div>
+<dialog id="preview"><button id="dismiss" aria-label="关闭图片"><i data-icon="x"></i></button><img alt="附件预览" id="large"></dialog>
+</body></html>
